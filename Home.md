@@ -47,5 +47,9 @@ Welcome to the gatekeeper wiki!
     ```
     newkeeper$ cargo publish
     ```
+1. Add owner (only for the 1st time)
+    ```
+    newkeeper$ cargo owner --add github:Idein:Engineers
+    ```
 1. :tada:
 
