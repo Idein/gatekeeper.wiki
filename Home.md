@@ -28,7 +28,12 @@ Welcome to the gatekeeper wiki!
     ```
 1. Make a pull request
 1. Merge the pull request
-1. Add a new tag (`vX.Y.Z`)
+1. Sync to master
+    ```
+    $ git checkout master
+    $ git pull origin/master
+    ```
+1. Add a new tag like `vX.Y.Z`
 1. Clone to the new working directory
     ```
     $ git clone file:///home/idein/gatekeeper newkeeper
@@ -43,6 +48,7 @@ Welcome to the gatekeeper wiki!
     ```
     newkeeper$ cargo publish --dry-run
     ```
+    (This is subtly different from `cargo package`)
 1. Publish (at new working dir)
     ```
     newkeeper$ cargo publish
