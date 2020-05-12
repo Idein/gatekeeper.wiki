@@ -34,6 +34,30 @@ Welcome to the gatekeeper wiki!
     $ git pull origin/master
     ```
 1. Add a new tag like `vX.Y.Z`
+    ```
+    $ git tag vX.Y.Z
+    $ git push origin vX.Y.Z
+    ```
+1. Deploy docker images for `arm32v6`, `arm32v7`
+    ```
+    $ ssh <Raspberry PI>
+    rpi:~$ cd /path/to/gatekeeper
+    rpi:gatekeeper$ git checkout vX.Y.Z
+    rpi:gatekeeper$ MAJOR=X
+    rpi:gatekeeper$ MINOR=Y
+    rpi:gatekeeper$ PATCH=Z
+    rpi:gatekeeper$ echo ${MAJOR}.${MINOR}.${PATCH}
+    rpi:gatekeeper$ TARGET=arm32v6
+    rpi:gatekeeper$ docker build -t idein/gatekeeper:${MAJOR}-${TARGET} -t idein/gatekeeper:${MAJOR}.${MINOR}-${TARGET} -t idein/gatekeeper:${MAJOR}.${MINOR}.${PATCH}-${TARGET} -f Dockerfile.${TARGET} .
+    rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}-${TARGET}
+    rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}.${MINOR}-${TARGET}
+    rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}.${MINOR}.${PATCH}-${TARGET}
+    rpi:gatekeeper$ TARGET=arm32v7
+    rpi:gatekeeper$ docker build -t idein/gatekeeper:${MAJOR}-${TARGET} -t idein/gatekeeper:${MAJOR}.${MINOR}-${TARGET} -t idein/gatekeeper:${MAJOR}.${MINOR}.${PATCH}-${TARGET} -f Dockerfile.${TARGET} .
+    rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}-${TARGET}
+    rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}.${MINOR}-${TARGET}
+    rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}.${MINOR}.${PATCH}-${TARGET}
+    ```
 1. Clone to the new working directory
     ```
     $ git clone file:///home/idein/gatekeeper newkeeper
