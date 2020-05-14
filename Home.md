@@ -18,6 +18,15 @@ Welcome to the gatekeeper wiki!
     $ docker-compose up -d
     $ cargo test -- --ignored
     ```
+1. Check docker image working
+    - on ARMv6 machine:
+        ```
+        $ docker pull idein/gatekeeper:latest-arm32v6 && docker run -itd --network=host --userns=host --name=gatekeeper idein/gatekeeper:latest-arm32v6 && curl -LI google.com --proxy socks5h://127.0.0.1:1080 && docker stop gatekeeper && docker rm gatekeeper
+        ```
+    - on ARMv7 machine:
+        ```
+        $ docker pull idein/gatekeeper:latest-arm32v7 && docker run -itd --network=host --userns=host --name=gatekeeper idein/gatekeeper:latest-arm32v7 && curl -LI google.com --proxy socks5h://127.0.0.1:1080 && docker stop gatekeeper && docker rm gatekeeper
+        ```
 1. Check packaging passing
     ```
     $ cargo package
