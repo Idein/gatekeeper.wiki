@@ -18,6 +18,15 @@ Welcome to the gatekeeper wiki!
     $ docker-compose up -d
     $ cargo test -- --ignored
     ```
+1. Build and push latest docker image
+    - on ARMv7 machine:
+        ```
+        $ cd /path/to/gatekeeper
+        $ docker build -t idein/gatekeeper:latest-arm32v6 -f Dockerfile.arm32v6 .
+        $ docker push idein/gatekeeper:latest-arm32v6
+        $ docker build -t idein/gatekeeper:latest-arm32v7 -f Dockerfile.arm32v7 .
+        $ docker push idein/gatekeeper:latest-arm32v7
+        ```
 1. Check docker image working
     - on ARMv6 machine:
         ```
