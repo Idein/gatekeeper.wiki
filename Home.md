@@ -22,6 +22,7 @@ Welcome to the gatekeeper wiki!
     - on ARMv7 machine:
         ```
         $ cd /path/to/gatekeeper
+        $ git checkout release/x.y.z && git pull origin release/x.y.z
         $ docker build -t idein/gatekeeper:latest-arm32v6 -f Dockerfile.arm32v6 .
         $ docker push idein/gatekeeper:latest-arm32v6
         $ docker build -t idein/gatekeeper:latest-arm32v7 -f Dockerfile.arm32v7 .
