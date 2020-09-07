@@ -77,6 +77,7 @@ Welcome to the gatekeeper wiki!
     rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}.${MINOR}-${TARGET}
     rpi:gatekeeper$ docker push idein/gatekeeper:${MAJOR}.${MINOR}.${PATCH}-${TARGET}
     ```
+1. Update Readme of the docker image on [hub.docker.com:idein/gatekeeper](https://hub.docker.com/repository/docker/idein/gatekeeper).
 1. Clone to the new working directory
     ```
     $ git clone file:///home/idein/gatekeeper newkeeper
