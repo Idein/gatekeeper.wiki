@@ -31,11 +31,11 @@ Welcome to the gatekeeper wiki!
 1. Check docker image working
     - on ARMv6 machine:
         ```
-        $ docker pull idein/gatekeeper:latest-arm32v6 && docker run -itd --network=host --userns=host --name=gatekeeper idein/gatekeeper:latest-arm32v6 && sleep 3 && curl -LI google.com --proxy socks5h://127.0.0.1:1080 && docker stop gatekeeper && docker rm gatekeeper
+        $ docker pull idein/gatekeeper:latest-arm32v6 && docker run -itd --rm --network=host --userns=host --name=gatekeeper idein/gatekeeper:latest-arm32v6 && sleep 3 && curl -LI google.com --proxy socks5h://127.0.0.1:1080 && docker stop gatekeeper
         ```
     - on ARMv7 machine:
         ```
-        $ docker pull idein/gatekeeper:latest-arm32v7 && docker run -itd --network=host --userns=host --name=gatekeeper idein/gatekeeper:latest-arm32v7 && sleep 3 && curl -LI google.com --proxy socks5h://127.0.0.1:1080 && docker stop gatekeeper && docker rm gatekeeper
+        $ docker pull idein/gatekeeper:latest-arm32v7 && docker run -itd --rm --network=host --userns=host --name=gatekeeper idein/gatekeeper:latest-arm32v7 && sleep 3 && curl -LI google.com --proxy socks5h://127.0.0.1:1080 && docker stop gatekeeper
         ```
 1. Check packaging passing
     ```
